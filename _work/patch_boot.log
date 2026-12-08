@@ -1,0 +1,83 @@
+﻿== Preflight
+   [OK] boot.img = 8,192 bytes (0.0 MiB)
+   [OK] magiskboot = D:\VivoY91_Port\1_Tools\AIK-Windows\bin\magiskboot.exe
+== Membaca header boot image
+   [OK] header_version = 0  page_size = 2048
+   [OK] kernel = 4,096 B | ramdisk = 357 B | second = 0 B
+   [OK] board name = 'msm8937_64'
+   cmdline asli : console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0
+== Patch kernel cmdline (androidboot.selinux=permissive)
+   cmdline baru : console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.selinux=permissive androidboot.veritymode=disabled
+   [OK] cmdline ditulis ke offset 0x40 (field 512 byte)
+== Unpack ramdisk (magiskboot)
+   magiskboot: magiskboot.exe : Parsing image: [D:\VivoY91_Port\_test\work\boot_cmdline.img]
+At D:\VivoY91_Port\patch_boot.ps1:33 char:29
++         else        { $o = (& $Exe @ArgList 2>&1 | Out-String); $c =  ...
++                             ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Parsing image: ...ot_cmdline.img]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+HEADER_VER      [0]
+KERNEL_SZ       [4096]
+RAMDISK_SZ      [357]
+SECOND_SZ       [0]
+EXTRA_SZ        [0]
+OS_VERSION      [4.0.32]
+OS_PATCH_LEVEL  [2000-00]
+PAGESIZE        [2048]
+NAME            [msm8937_64]
+CMDLINE         [console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0 
+androidboot.selinux=permissive androidboot.veritymode=disabled]
+CHECKSUM        [0000000000000000000000000000000000000000000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [gzip]
+   [OK] ramdisk.cpio = 1,124 bytes
+== Mencari fstab di dalam ramdisk
+   [OK] ditemukan: fstab.qcom
+== Patch fstab.qcom
+   - baris 3 : /dev/block/bootdevice/by-name/system                     /system             ext4    ro,barrier=1,discard                                    wait,slotselect,avb=vbmeta,verify  ->  /dev/block/bootdevice/by-name/system                     /system             ext4    ro,barrier=1,discard                                    wait,slotselect
+   - baris 4 : /dev/block/bootdevice/by-name/vendor                     /vendor             ext4    ro,barrier=1,discard                                    wait,slotselect,avb=vbmeta,verify  ->  /dev/block/bootdevice/by-name/vendor                     /vendor             ext4    ro,barrier=1,discard                                    wait,slotselect
+   - baris 5 : /dev/block/bootdevice/by-name/userdata                   /data               ext4    nosuid,nodev,barrier=1,noauto_da_alloc,discard          wait,check,forceencrypt=footer,quota,reservedsize=128M  ->  /dev/block/bootdevice/by-name/userdata                   /data               ext4    nosuid,nodev,barrier=1,noauto_da_alloc,discard          wait,check,encryptable=footer,quota,reservedsize=128M
+   [OK] fstab.qcom sudah diganti di dalam ramdisk.cpio
+== Repack boot image (+ patch flag vbmeta AVB)
+   magiskboot: magiskboot.exe : Parsing image: [D:\VivoY91_Port\_test\work\boot_cmdline.img]
+At D:\VivoY91_Port\patch_boot.ps1:33 char:29
++         else        { $o = (& $Exe @ArgList 2>&1 | Out-String); $c =  ...
++                             ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Parsing image: ...ot_cmdline.img]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+HEADER_VER      [0]
+KERNEL_SZ       [4096]
+RAMDISK_SZ      [357]
+SECOND_SZ       [0]
+EXTRA_SZ        [0]
+OS_VERSION      [4.0.32]
+OS_PATCH_LEVEL  [2000-00]
+PAGESIZE        [2048]
+NAME            [msm8937_64]
+CMDLINE         [console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0 
+androidboot.selinux=permissive androidboot.veritymode=disabled]
+CHECKSUM        [0000000000000000000000000000000000000000000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [gzip]
+Repack to image: [D:\VivoY91_Port\_test\work\boot_patched.img]
+HEADER_VER      [0]
+KERNEL_SZ       [4096]
+RAMDISK_SZ      [344]
+SECOND_SZ       [0]
+EXTRA_SZ        [0]
+OS_VERSION      [4.0.32]
+OS_PATCH_LEVEL  [2000-00]
+PAGESIZE        [2048]
+NAME            [msm8937_64]
+CMDLINE         [console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0 
+androidboot.selinux=permissive androidboot.veritymode=disabled]
+CHECKSUM        [09fabd496e8bb9987ce2b5ab93ddf54a574dae06000000000000000000000000]
+== Verifikasi hasil
+   [OK] cmdline memuat androidboot.selinux=permissive
+   [OK] ukuran hasil = 8,192 bytes (asal 8,192, delta 0)
+   [i] AVB footer tidak terdeteksi (boot.img tanpa AVB - normal untuk sebagian unit)
+== SELESAI
+   [OK] output: D:\VivoY91_Port\_test\out\boot_patched.img
+   [OK] sha256: 07E2BE17196E3DC7AC78A0AD4C4E0E62B073F0610B3B71796CF2FAAC28036FBE

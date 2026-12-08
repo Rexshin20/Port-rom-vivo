@@ -1,0 +1,17 @@
+﻿[11:14:18] Kandidat loader: 7
+[11:14:18]   [1] 6004000000010000_2c0a52ffbd8db687_fhprg.bin (686 KB)
+[11:14:18]   [2] 0000000000730003_a7df36ffd7ab557c_fhprg_vivo_pd2020.bin (685 KB)
+[11:14:18]   [3] 000950e100730003_a7df36ffd7ab557c_fhprg.bin (622 KB)
+[11:14:18]   [4] 0000000000000000_2d0d8d746be1e1b9_fhprg_peek.bin (403 KB)
+[11:14:18]   [5] 0000000000000000_93cbb0da06e694b1_fhprg_peek.bin (403 KB)
+[11:14:18]   [6] 0000000000000000_435ccf57b5e767ed_fhprg_peek.bin (402 KB)
+[11:14:18]   [7] 009600e100000000_df989e3c2be41617_fhprg_peek.bin (272 KB)
+[11:14:18] Menunggu perangkat EDL 9008 (maks 6 detik)...
+[11:14:18] Cara masuk EDL: HP mati total, tahan Vol+ dan Vol- BERSAMAAN, lalu colok USB.
+[11:14:19]     6004000000010000_2c0a52ffbd8db687_fhprg.bin: 11:14:19.068 [ERROR] No Qualcomm EDL devices found.
+[11:14:19]     0000000000730003_a7df36ffd7ab557c_fhprg_vivo_pd2020.bin: 11:14:19.273 [ERROR] No Qualcomm EDL devices found.
+[11:14:19]     000950e100730003_a7df36ffd7ab557c_fhprg.bin: 11:14:19.348 [ERROR] No Qualcomm EDL devices found.
+[11:14:19]     0000000000000000_2d0d8d746be1e1b9_fhprg_peek.bin: 11:14:19.413 [ERROR] No Qualcomm EDL devices found.
+[11:14:19]     0000000000000000_93cbb0da06e694b1_fhprg_peek.bin: 11:14:19.479 [ERROR] No Qualcomm EDL devices found.
+[11:14:19]     0000000000000000_435ccf57b5e767ed_fhprg_peek.bin: 11:14:19.542 [ERROR] No Qualcomm EDL devices found.
+[11:14:19]     009600e100000000_df989e3c2be41617_fhprg_peek.bin: 11:14:19.613 [ERROR] No Qualcomm EDL devices found.

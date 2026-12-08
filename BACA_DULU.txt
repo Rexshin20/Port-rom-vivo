@@ -1,0 +1,6 @@
+﻿DAFTAR ISI FOLDER D:\VivoY91_Port:
+1. 1_Tools       -> Ekstrak AIK-Windows, CRB Kitchen, dan platform-tools (adb.exe, fastboot.exe) di sini.
+2. 2_Stock_QFIL  -> Ekstrak firmware stok PD1818EF (wajib ada prog_emmc_firehose_8937_ddr.mbn).
+3. 3_Donor_ROM   -> Taruh file ZIP/IMG ROM donor SDM439 (Redmi 8 'olive' / Redmi 7A 'pine' atau GSI arm64_avN).
+4. 4_Backup_Asli -> Simpan hasil dump QFIL dari vivo 1817 (boot.img, system.img, vendor.img, recovery.img, devinfo.bin, modemst1, modemst2, fsg, persist).
+5. 5_Output      -> Hasil akhir boot_patched.img & system_ported.img siap flash.

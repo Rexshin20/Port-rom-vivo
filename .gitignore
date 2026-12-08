@@ -1,0 +1,32 @@
+# ============================================================
+#  File besar & sensitif TIDAK masuk Git (batas GitHub 100 MB/file)
+#  Pulihkan donor dengan: 3_Donor_ROM\fetch_donor.ps1
+# ============================================================
+
+# --- donor image (1.39 GB sparse / 1.94 GB raw / 429 MB xz) ---
+3_Donor_ROM/*.img
+3_Donor_ROM/*.img.xz
+3_Donor_ROM/*.zip
+
+# --- dump partisi perangkat: BESAR + SENSITIF (IMEI di modemst/fsg/persist) ---
+# JANGAN pernah di-commit ke repo publik.
+4_Backup_Asli/*
+!4_Backup_Asli/.gitkeep
+
+# --- hasil build (system_ported bisa >2 GB) ---
+5_Output/*
+!5_Output/.gitkeep
+
+# --- artefak uji ---
+_test/*.img
+_test/*.cpio
+_test/*.gz
+_test/work/
+_test/out/
+
+# --- workdir sementara ---
+_work/*
+!_work/*.log
+
+*.tmp
+*.bak

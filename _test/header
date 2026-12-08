@@ -1,0 +1,4 @@
+name=msm8937_64
+cmdline=console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0
+os_version=4.0.32
+os_patch_level=2000-00
