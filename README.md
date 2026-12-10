@@ -1,5 +1,12 @@
 # Port ROM Vivo Y91 (1817 / PD1818EF) — Cross-Port Toolkit
 
+![Platform](https://img.shields.io/badge/platform-Windows%20native-0078D6?logo=windows&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)
+![Device](https://img.shields.io/badge/device-Vivo%20Y91%20(PD1818EF)-E60012)
+![Stock](https://img.shields.io/badge/stock-Android%208.1.0%20%C2%B7%20VNDK%2027--28-3DDC84?logo=android&logoColor=white)
+![Donor](https://img.shields.io/badge/donor-Phh--Treble%20AOSP%209%20(SDK%2028)-blueviolet)
+![No WSL](https://img.shields.io/badge/no-WSL%20%2F%20no%20Linux-success)
+
 Toolkit **100% Windows Native** (PowerShell + Batch) untuk cross-porting custom ROM
 ke **Vivo Y91 `vivo 1817` / PD1818EF** — Snapdragon 439 (SDM439 / MSM8937), arm64-v8a,
 RAM 2 GB, stok Android 8.1.0 (Funtouch 4.5, patch 2021-05-01, Treble A-only / VNDK 27–28).
@@ -64,3 +71,4 @@ sparse  : 1_Tools\imgtools\img2simg.exe  /  simg2img.exe
 - `4_Backup_Asli\` tidak di-commit: `modemst*`/`fsg`/`persist` memuat **IMEI & data baseband**.
 
 Status lengkap & gate teknis: lihat [`STATUS.md`](STATUS.md).
+Error yang sering muncul beserta solusinya: lihat [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
